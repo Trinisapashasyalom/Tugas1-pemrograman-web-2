@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\KategoriSparepart;
 use App\Models\SukuCadang;
 use Illuminate\Http\Request;
 
@@ -23,7 +24,10 @@ class SukuCadangController extends Controller
      */
     public function create()
     {
-        //
+        return view('sukucadang.create', [
+            'title' => 'Tambah Suku Cadang',
+            'kategoriSpareparts' => KategoriSparepart::orderBy('nama_kategori')->get(),
+        ]);
     }
 
     /**
@@ -31,7 +35,32 @@ class SukuCadangController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate(
+            [
+                'kode_suku_cadang' => 'required|unique:suku_cadangs,kode_suku_cadang',
+                'nama_suku_cadang' => 'required',
+                'kategori_sparepart_id' => 'required|exists:kategori_spareparts,id',
+                'stok' => 'required|integer|min:0',
+                'harga' => 'required|numeric|min:0',
+            ],
+            [
+                'kode_suku_cadang.required' => 'Kode suku cadang wajib di input',
+                'kode_suku_cadang.unique' => 'Kode suku cadang sudah terdaftar',
+                'nama_suku_cadang.required' => 'Nama suku cadang wajib di input',
+                'kategori_sparepart_id.required' => 'Kategori sparepart wajib dipilih',
+                'kategori_sparepart_id.exists' => 'Kategori sparepart tidak valid',
+                'stok.required' => 'Stok wajib di input',
+                'stok.integer' => 'Stok harus berupa angka bulat',
+                'stok.min' => 'Stok tidak boleh kurang dari 0',
+                'harga.required' => 'Harga wajib di input',
+                'harga.numeric' => 'Harga harus berupa angka',
+                'harga.min' => 'Harga tidak boleh kurang dari 0',
+            ]
+        );
+
+        SukuCadang::create($validated);
+
+        return to_route('sukucadang.index')->withSuccess('Data berhasil ditambahkan');
     }
 
     /**
