@@ -68,7 +68,10 @@ class KategoriSparepartController extends Controller
      */
     public function edit(KategoriSparepart $kategoriSparepart)
     {
-        //
+        return view('kategorisparepart.edit', [  
+                      'title' => 'Edit Kategori Sparepart',            
+                      'kategoriSparepart' => $kategoriSparepart,        
+        ]);
     }
 
     /**
@@ -76,7 +79,24 @@ class KategoriSparepartController extends Controller
      */
     public function update(Request $request, KategoriSparepart $kategoriSparepart)
     {
-        //
+        $validated = $request->validate(           
+             [                
+                'kode_kategori' => 'required|unique:kategori_spareparts,kode_kategori,' . $kategoriSparepart->id,                
+                'nama_kategori' => 'required',                
+                'lokasi_rak' => 'required',                
+                'deskripsi' => 'nullable',               
+                 'status' => 'required|in:Aktif,Nonaktif',            
+                 ],            
+            [                
+                'kode_kategori.required' => 'Kode kategori wajib di input',                
+                'kode_kategori.unique' => 'Kode kategori sudah terdaftar',                
+                'nama_kategori.required' => 'Nama kategori wajib di input',                
+                'lokasi_rak.required' => 'Lokasi rak wajib di input',                
+                'status.required' => 'Status wajib dipilih',            
+            ]        
+        );        
+        $kategoriSparepart->update($validated);        
+        return to_route('kategorisparepart.index')->withSuccess('Data berhasil diubah');
     }
 
     /**
