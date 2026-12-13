@@ -68,7 +68,12 @@ class SukuCadangController extends Controller
      */
     public function show(SukuCadang $sukuCadang)
     {
-        //
+        $sukuCadang->load('kategoriSparepart');
+
+        return view('sukucadang.show', [
+            'title' => 'Detail Suku Cadang',
+            'sukuCadang' => $sukuCadang,
+        ]);
     }
 
     /**
