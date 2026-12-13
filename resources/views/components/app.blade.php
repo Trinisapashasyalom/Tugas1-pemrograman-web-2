@@ -21,6 +21,7 @@
                 <div class="navbar-nav ms-auto">
                     <a class="nav-link" href="{{ url('/servis-mobil') }}">Servis Mobil</a>
                     <a class="nav-link" href="{{ route('kategorisparepart.index') }}">Kategori Sparepart</a>
+                    <a class="nav-link" href="{{ route('sukucadang.index') }}">Suku Cadang</a>
                 </div>
             </div>
         </div>

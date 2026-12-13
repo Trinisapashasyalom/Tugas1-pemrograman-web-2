@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ServisMobilController;
 use App\Http\Controllers\KategoriSparepartController;
+use App\Http\Controllers\SukuCadangController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -27,3 +28,4 @@ Route::delete('/servis-mobil/{servismobil}', [ServisMobilController::class, 'des
     ->name('servis-mobil.destroy');
 
 Route::resource('kategorisparepart', KategoriSparepartController::class);
+Route::resource('sukucadang', SukuCadangController::class);
