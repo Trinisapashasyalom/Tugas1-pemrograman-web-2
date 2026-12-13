@@ -61,9 +61,12 @@ class ServisMobilController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Servismobil $servisMobil)
     {
-        //
+        return view('servis-mobil.show', [
+            'title' => 'Detail Servis Mobil',
+            'servisMobil' => $servisMobil,
+        ]);
     }
 
     /**

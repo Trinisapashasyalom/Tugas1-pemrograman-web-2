@@ -13,7 +13,7 @@
         Tambah Servis Mobil
     </a>
 
-    <table class="table table-bordered border-danger table-hover">
+    <table id="example" class="table table-bordered border-danger table-hover">
         <thead>
             <tr>
                 <th>#</th>
@@ -43,6 +43,11 @@
                     <td>{{ $servismobil->status_servis }}</td>
 
                     <td>
+                        <a class="btn btn-info btn-sm mb-1 text-white"
+                            href="{{ route('servismobil.show', $servismobil) }}">
+                            Detail
+                        </a>
+
                         <a class="btn btn-warning btn-sm mb-1" href="{{ route('servis-mobil.edit', $servismobil) }}">
                             Edit
                         </a>

@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\KategoriSparepart;
 use Illuminate\Database\Seeder;
 
 class KategoriSparepartSeeder extends Seeder
@@ -12,6 +12,6 @@ class KategoriSparepartSeeder extends Seeder
      */
     public function run(): void
     {
-        //
+        KategoriSparepart::factory(10)->create();
     }
 }

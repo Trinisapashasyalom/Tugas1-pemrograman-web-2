@@ -8,7 +8,7 @@
     <a class="btn btn-danger mb-3" href="{{ route('kategorisparepart.create') }}" role="button">Tambah Kategori
         Sparepart</a>
 
-    <table class="table table-bordered border-danger table-hover">
+    <table id="example" class="table table-bordered border-danger table-hover">
         <thead>
             <tr>
                 <th scope="col">#</th>

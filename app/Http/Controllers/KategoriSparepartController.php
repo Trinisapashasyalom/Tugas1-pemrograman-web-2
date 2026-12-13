@@ -58,8 +58,10 @@ class KategoriSparepartController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(KategoriSparepart $kategoriSparepart)
+    public function show($id)
     {
+        $kategoriSparepart = KategoriSparepart::findOrFail($id);
+
         return view('kategorisparepart.show', [
             'title' => 'Detail Kategori Sparepart',
             'kategoriSparepart' => $kategoriSparepart,
@@ -69,44 +71,51 @@ class KategoriSparepartController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(KategoriSparepart $kategoriSparepart)
+    public function edit($id)
     {
-        return view('kategorisparepart.edit', [  
-                      'title' => 'Edit Kategori Sparepart',            
-                      'kategoriSparepart' => $kategoriSparepart,        
+        $kategoriSparepart = KategoriSparepart::findOrFail($id);
+
+        return view('kategorisparepart.edit', [
+            'title' => 'Edit Kategori Sparepart',
+            'kategoriSparepart' => $kategoriSparepart,
         ]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, KategoriSparepart $kategoriSparepart)
+    public function update(Request $request, $id)
     {
-        $validated = $request->validate(           
-             [                
-                'kode_kategori' => 'required|unique:kategori_spareparts,kode_kategori,' . $kategoriSparepart->id,                
-                'nama_kategori' => 'required',                
-                'lokasi_rak' => 'required',                
-                'deskripsi' => 'nullable',               
-                 'status' => 'required|in:Aktif,Nonaktif',            
-                 ],            
-            [                
-                'kode_kategori.required' => 'Kode kategori wajib di input',                
-                'kode_kategori.unique' => 'Kode kategori sudah terdaftar',                
-                'nama_kategori.required' => 'Nama kategori wajib di input',                
-                'lokasi_rak.required' => 'Lokasi rak wajib di input',                
-                'status.required' => 'Status wajib dipilih',            
-            ]        
-        );        
-        $kategoriSparepart->update($validated);        
+        $kategoriSparepart = KategoriSparepart::findOrFail($id);
+
+        $validated = $request->validate(
+            [
+                'kode_kategori' => 'required|unique:kategori_spareparts,kode_kategori,' . $kategoriSparepart->id,
+                'nama_kategori' => 'required',
+                'lokasi_rak' => 'required',
+                'deskripsi' => 'nullable',
+                'status' => 'required|in:Aktif,Nonaktif',
+            ],
+            [
+                'kode_kategori.required' => 'Kode kategori wajib di input',
+                'kode_kategori.unique' => 'Kode kategori sudah terdaftar',
+                'nama_kategori.required' => 'Nama kategori wajib di input',
+                'lokasi_rak.required' => 'Lokasi rak wajib di input',
+                'status.required' => 'Status wajib dipilih',
+            ]
+        );
+
+        $kategoriSparepart->update($validated);
+
         return to_route('kategorisparepart.index')->withSuccess('Data berhasil diubah');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(KategoriSparepart $kategoriSparepart)
+    public function destroy($id)
     {
+        $kategoriSparepart = KategoriSparepart::findOrFail($id);
         $kategoriSparepart->delete();
 
         return to_route('kategorisparepart.index')->withSuccess('Data berhasil dihapus');

@@ -35,26 +35,34 @@ class SukuCadangController extends Controller
      */
     public function store(Request $request)
     {
-        $validated = $request->validate(
+       $validated = $request->validate(
             [
-                'kode_suku_cadang' => 'required|unique:suku_cadangs,kode_suku_cadang',
-                'nama_suku_cadang' => 'required',
+                'kode_part' => 'required|unique:suku_cadangs,kode_part',
+                'nama_part' => 'required',
                 'kategori_sparepart_id' => 'required|exists:kategori_spareparts,id',
+                'merk' => 'nullable|string',
                 'stok' => 'required|integer|min:0',
-                'harga' => 'required|numeric|min:0',
+                'satuan' => 'nullable|string',
+                'harga_beli' => 'required|numeric|min:0',
+                'harga_jual' => 'required|numeric|min:0',
             ],
             [
-                'kode_suku_cadang.required' => 'Kode suku cadang wajib di input',
-                'kode_suku_cadang.unique' => 'Kode suku cadang sudah terdaftar',
-                'nama_suku_cadang.required' => 'Nama suku cadang wajib di input',
+                'kode_part.required' => 'Kode suku cadang wajib di input',
+                'kode_part.unique' => 'Kode suku cadang sudah terdaftar',
+                'nama_part.required' => 'Nama suku cadang wajib di input',
                 'kategori_sparepart_id.required' => 'Kategori sparepart wajib dipilih',
                 'kategori_sparepart_id.exists' => 'Kategori sparepart tidak valid',
+                'merk.string' => 'Merk harus berupa teks',
                 'stok.required' => 'Stok wajib di input',
                 'stok.integer' => 'Stok harus berupa angka bulat',
                 'stok.min' => 'Stok tidak boleh kurang dari 0',
-                'harga.required' => 'Harga wajib di input',
-                'harga.numeric' => 'Harga harus berupa angka',
-                'harga.min' => 'Harga tidak boleh kurang dari 0',
+                'satuan.string' => 'Satuan harus berupa teks',
+                'harga_beli.required' => 'Harga beli wajib di input',
+                'harga_beli.numeric' => 'Harga beli harus berupa angka',
+                'harga_beli.min' => 'Harga beli tidak boleh kurang dari 0',
+                'harga_jual.required' => 'Harga jual wajib di input',
+                'harga_jual.numeric' => 'Harga jual harus berupa angka',
+                'harga_jual.min' => 'Harga jual tidak boleh kurang dari 0',
             ]
         );
 
@@ -66,9 +74,9 @@ class SukuCadangController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(SukuCadang $sukuCadang)
+    public function show($id)
     {
-        $sukuCadang->load('kategoriSparepart');
+       $sukuCadang = SukuCadang::findOrFail($id);
 
         return view('sukucadang.show', [
             'title' => 'Detail Suku Cadang',
@@ -79,40 +87,53 @@ class SukuCadangController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(SukuCadang $sukuCadang)
+    public function edit($id)
     {
+       $sukuCadang = SukuCadang::findOrFail($id);
+        $kategoriSpareparts = KategoriSparepart::all();
+
         return view('sukucadang.edit', [
             'title' => 'Edit Suku Cadang',
             'sukuCadang' => $sukuCadang,
-            'kategoriSpareparts' => KategoriSparepart::orderBy('nama_kategori')->get(),
+            'kategoriSpareparts' => $kategoriSpareparts,
         ]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, SukuCadang $sukuCadang)
+    public function update(Request $request, $id)
     {
+       $sukuCadang = SukuCadang::findOrFail($id);
+
         $validated = $request->validate(
             [
-                'kode_suku_cadang' => 'required|unique:suku_cadangs,kode_suku_cadang,' . $sukuCadang->id,
-                'nama_suku_cadang' => 'required',
+                'kode_part' => 'required|unique:suku_cadangs,kode_part,' . $sukuCadang->id,
+                'nama_part' => 'required',
                 'kategori_sparepart_id' => 'required|exists:kategori_spareparts,id',
+                'merk' => 'nullable|string',
                 'stok' => 'required|integer|min:0',
-                'harga' => 'required|numeric|min:0',
+                'satuan' => 'nullable|string',
+                'harga_beli' => 'required|numeric|min:0',
+                'harga_jual' => 'required|numeric|min:0',
             ],
             [
-                'kode_suku_cadang.required' => 'Kode suku cadang wajib di input',
-                'kode_suku_cadang.unique' => 'Kode suku cadang sudah terdaftar',
-                'nama_suku_cadang.required' => 'Nama suku cadang wajib di input',
+                'kode_part.required' => 'Kode suku cadang wajib di input',
+                'kode_part.unique' => 'Kode suku cadang sudah terdaftar',
+                'nama_part.required' => 'Nama suku cadang wajib di input',
                 'kategori_sparepart_id.required' => 'Kategori sparepart wajib dipilih',
                 'kategori_sparepart_id.exists' => 'Kategori sparepart tidak valid',
+                'merk.string' => 'Merk harus berupa teks',
                 'stok.required' => 'Stok wajib di input',
                 'stok.integer' => 'Stok harus berupa angka bulat',
                 'stok.min' => 'Stok tidak boleh kurang dari 0',
-                'harga.required' => 'Harga wajib di input',
-                'harga.numeric' => 'Harga harus berupa angka',
-                'harga.min' => 'Harga tidak boleh kurang dari 0',
+                'satuan.string' => 'Satuan harus berupa teks',
+                'harga_beli.required' => 'Harga beli wajib di input',
+                'harga_beli.numeric' => 'Harga beli harus berupa angka',
+                'harga_beli.min' => 'Harga beli tidak boleh kurang dari 0',
+                'harga_jual.required' => 'Harga jual wajib di input',
+                'harga_jual.numeric' => 'Harga jual harus berupa angka',
+                'harga_jual.min' => 'Harga jual tidak boleh kurang dari 0',
             ]
         );
 
@@ -124,8 +145,9 @@ class SukuCadangController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(SukuCadang $sukuCadang)
+    public function destroy($id)
     {
+       $sukuCadang = SukuCadang::findOrFail($id);
         $sukuCadang->delete();
 
         return to_route('sukucadang.index')->withSuccess('Data berhasil dihapus');

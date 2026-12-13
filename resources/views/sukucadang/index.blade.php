@@ -7,7 +7,7 @@
 
     <a class="btn btn-danger mb-3" href="{{ route('sukucadang.create') }}" role="button">Tambah Suku Cadang</a>
 
-    <table class="table table-bordered border-danger table-hover">
+    <table id="example" class="table table-bordered border-danger table-hover">
         <thead>
             <tr>
                 <th scope="col">#</th>
@@ -23,11 +23,11 @@
             @foreach ($sukuCadangs as $item)
                 <tr>
                     <th scope="row">{{ $loop->iteration }}</th>
-                    <td>{{ $item->kode_suku_cadang }}</td>
-                    <td>{{ $item->nama_suku_cadang }}</td>
+                    <td>{{ $item->kode_part }}</td>
+                    <td>{{ $item->nama_part }}</td>
                     <td>{{ $item->kategoriSparepart->nama_kategori ?? '-' }}</td>
                     <td>{{ $item->stok }}</td>
-                    <td>Rp {{ number_format($item->harga, 0, ',', '.') }}</td>
+                    <td>Rp {{ number_format($item->harga_jual, 0, ',', '.') }}</td>
                     <td>
                         <a class="btn btn-info text-white" href="{{ route('sukucadang.show', $item) }}"
                             role="button">Detail</a>

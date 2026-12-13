@@ -19,7 +19,12 @@ class KategoriSparepartFactory extends Factory
                 'Sistem Pendingin',
             ]),
             'lokasi_rak' => 'Rak ' . fake()->randomElement(['A1', 'A2', 'B1', 'B2', 'C1', 'C2']),
-            'deskripsi' => fake()->sentence(6),
+            'deskripsi' => fake()->randomElement([
+                'Komponen suku cadang untuk perawatan rutin dan perbaikan kendaraan.',
+                'Menyediakan berbagai part pengganti standar bengkel dengan kualitas terjamin.',
+                'Digunakan untuk menjaga performa mesin dan keselamatan berkendara mobil.',
+                'Bagian perlengkapan pendukung servis berkala dan penggantian komponen aus.',
+            ]),
             'status' => fake()->randomElement(['Aktif', 'Aktif', 'Nonaktif']),
         ];
     }

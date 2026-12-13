@@ -18,6 +18,9 @@ Route::get('/servis-mobil/create', [ServisMobilController::class, 'create'])
 Route::post('/servis-mobil/store', [ServisMobilController::class, 'store'])
     ->name('servis-mobil.store');
 
+Route::get('/servis-mobil/{servisMobil}', [ServisMobilController::class, 'show'])
+    ->name('servismobil.show');
+
 Route::get('/servis-mobil/{servismobil}/edit', [ServisMobilController::class, 'edit'])
     ->name('servis-mobil.edit');
 
