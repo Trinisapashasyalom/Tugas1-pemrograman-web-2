@@ -60,7 +60,10 @@ class KategoriSparepartController extends Controller
      */
     public function show(KategoriSparepart $kategoriSparepart)
     {
-        //
+        return view('kategorisparepart.show', [
+            'title' => 'Detail Kategori Sparepart',
+            'kategoriSparepart' => $kategoriSparepart,
+        ]);
     }
 
     /**

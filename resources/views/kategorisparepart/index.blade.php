@@ -30,6 +30,8 @@
                     <td>{{ $kategori->deskripsi ?? '-' }}</td>
                     <td>{{ $kategori->status }}</td>
                     <td>
+                        <a class="btn btn-info text-white" href="{{ route('kategorisparepart.show', $kategori) }}"
+                            role="button">Detail</a>
                         <a class="btn btn-secondary" href="{{ route('kategorisparepart.edit', $kategori) }}"
                             role="button">Edit</a>
                         <form method="POST" action="{{ route('kategorisparepart.destroy', $kategori) }}"
