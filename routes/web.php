@@ -1,7 +1,7 @@
-
 <?php
 
 use App\Http\Controllers\ServisMobilController;
+use App\Http\Controllers\KategoriSparepartController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -25,3 +25,5 @@ Route::put('/servis-mobil/{servismobil}', [ServisMobilController::class, 'update
 
 Route::delete('/servis-mobil/{servismobil}', [ServisMobilController::class, 'destroy'])
     ->name('servis-mobil.destroy');
+
+Route::resource('kategorisparepart', KategoriSparepartController::class);
