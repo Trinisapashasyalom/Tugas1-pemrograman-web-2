@@ -121,6 +121,8 @@ class SukuCadangController extends Controller
      */
     public function destroy(SukuCadang $sukuCadang)
     {
-        //
+        $sukuCadang->delete();
+
+        return to_route('sukucadang.index')->withSuccess('Data berhasil dihapus');
     }
 }
