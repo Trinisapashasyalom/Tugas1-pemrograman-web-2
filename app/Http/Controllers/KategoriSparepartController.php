@@ -104,6 +104,8 @@ class KategoriSparepartController extends Controller
      */
     public function destroy(KategoriSparepart $kategoriSparepart)
     {
-        //
+        $kategoriSparepart->delete();
+
+        return to_route('kategorisparepart.index')->withSuccess('Data berhasil dihapus');
     }
 }
