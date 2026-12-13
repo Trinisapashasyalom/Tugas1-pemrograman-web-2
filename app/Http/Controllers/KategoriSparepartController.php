@@ -23,7 +23,9 @@ class KategoriSparepartController extends Controller
      */
     public function create()
     {
-        //
+        return view('kategorisparepart.create', [
+            'title' => 'Tambah Kategori Sparepart',
+        ]);
     }
 
     /**
@@ -31,7 +33,26 @@ class KategoriSparepartController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate(
+            [
+                'kode_kategori' => 'required|unique:kategori_spareparts,kode_kategori',
+                'nama_kategori' => 'required',
+                'lokasi_rak' => 'required',
+                'deskripsi' => 'nullable',
+                'status' => 'required|in:Aktif,Nonaktif',
+            ],
+            [
+                'kode_kategori.required' => 'Kode kategori wajib di input',
+                'kode_kategori.unique' => 'Kode kategori sudah terdaftar',
+                'nama_kategori.required' => 'Nama kategori wajib di input',
+                'lokasi_rak.required' => 'Lokasi rak wajib di input',
+                'status.required' => 'Status wajib dipilih',
+            ]
+        );
+
+        KategoriSparepart::create($validated);
+
+        return to_route('kategorisparepart.index')->withSuccess('Data berhasil ditambahkan');
     }
 
     /**
